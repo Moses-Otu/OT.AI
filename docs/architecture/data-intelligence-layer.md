@@ -4,7 +4,7 @@ The Data Intelligence Layer works out what a customer's columns mean. Python mea
 
 It is a group of modules in the existing backend, not a new service: `profiling`, `schema_discovery`, `suggestions` and `mapping`.
 
-**Status:** design only. The code samples show the pattern to follow.
+**Status:** design approved on 30 December 2026. Nothing is built yet. The code samples show the pattern to follow.
 
 ## Flow
 

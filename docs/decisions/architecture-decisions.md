@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Thirteen decisions shape the design. Decisions 1 to 10 were accepted on 30 December 2026. Decisions 11 to 13 cover LLM-assisted mapping and are proposed, awaiting review. Decisions 2, 4 and 5 are the costliest to reverse, because every table and load depends on them.
+Thirteen decisions shape the design. All were accepted on 30 December 2026. Decisions 11 to 13 cover LLM-assisted mapping. Decisions 2, 4 and 5 are the costliest to reverse, because every table and load depends on them.
 
 When a decision changes, add a new entry and mark the old one as superseded. Do not rewrite it.
 
@@ -16,9 +16,9 @@ When a decision changes, add a new entry and mark the old one as superseded. Do 
 | [8](#adr-8-current-values-in-canonical-tables) | Current values in canonical tables |
 | [9](#adr-9-a-postgresql-job-table-and-a-worker) | A PostgreSQL job table and a worker |
 | [10](#adr-10-polars-for-transformation) | Polars for transformation |
-| [11](#adr-11-llm-suggestions-between-deterministic-steps) | LLM suggestions between deterministic steps (proposed) |
-| [12](#adr-12-a-small-interface-for-llm-providers) | A small interface for LLM providers (proposed) |
-| [13](#adr-13-only-anonymised-column-descriptions-leave-the-platform) | Only anonymised column descriptions leave the platform (proposed) |
+| [11](#adr-11-llm-suggestions-between-deterministic-steps) | LLM suggestions between deterministic steps |
+| [12](#adr-12-a-small-interface-for-llm-providers) | A small interface for LLM providers |
+| [13](#adr-13-only-anonymised-column-descriptions-leave-the-platform) | Only anonymised column descriptions leave the platform |
 
 ## ADR 1: One application, organised into modules
 
