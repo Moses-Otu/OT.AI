@@ -6,7 +6,7 @@ Every dataset follows the same eight steps. A new customer needs a new mapping, 
 flowchart TD
   R[1. Receive<br/>store file, register version] --> P[2. Profile<br/>measure columns, infer layout]
   P --> K{Known layout,<br/>similar values?}
-  K -- No --> M[3. Map<br/>suggest and ask]
+  K -- No --> M[3. Map<br/>suggest, check and ask]
   M --> A[4. Approve<br/>a person signs off]
   A --> V
   K -- Yes --> V[5. Validate<br/>types, ranges, logic]
@@ -34,7 +34,7 @@ The file is read as text, straight from storage. Nothing is copied into `ingest.
 
 ### 3 and 4. Map and approve
 
-[source-mapping.md](../data-model/source-mapping.md) describes these steps. A known layout with similar values skips them and uses its approved mapping.
+Python rules, and an LLM where the customer has agreed to it, suggest what each column means. Python checks the suggestions and a person approves the result. [source-mapping.md](../data-model/source-mapping.md) and [data-intelligence-layer.md](data-intelligence-layer.md) describe these steps. A known layout with similar values skips them and uses its approved mapping.
 
 ### 5. Validate
 

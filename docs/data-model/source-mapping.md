@@ -28,7 +28,11 @@ An approved version is locked. To change it, the user creates a new version from
 
 ### 1. Create
 
-The platform compares each source column with the canonical field list. It uses the column name, a synonym list, the inferred type and unit, the profiled values, and earlier mappings from the same customer. Each suggestion shows a reason and a confidence between 0 and 1. Confidence only orders the review; it never approves anything.
+Python rules compare each source column with the canonical field list. They use the column name, a synonym list, the inferred type and unit, the profiled values, and earlier mappings from the same customer.
+
+If the customer has switched it on, an LLM then suggests meanings from column names, types and anonymised samples. Python checks every suggestion before anyone sees it. [data-intelligence-layer.md](../architecture/data-intelligence-layer.md) describes this step.
+
+Each suggestion shows a reason and a confidence of high, medium or low. Confidence only orders the review; it never approves anything.
 
 ### 2. Resolve ambiguity
 
@@ -48,7 +52,7 @@ The user sees 20 rows before and after conversion, the number of rows that would
 
 ### 4. Approve
 
-A user with the `mapping_approver` role signs off. The platform stores who and when. Whether the author may approve their own mapping is an [open question](../decisions/architecture-decisions.md#open-questions).
+A user with the `mapping_approver` role signs off. The platform stores who and when, and adds the approval to the mapping's history. Whether the author may approve their own mapping is an [open question](../decisions/architecture-decisions.md#open-questions).
 
 ### 5. Reuse
 
@@ -81,10 +85,13 @@ The value check matters because a column can keep its name and change its meanin
 
 ## Storage
 
-Four tables in the `ingest` schema hold the framework. Their columns are in the [data dictionary](data-dictionary.md).
+Seven tables in the `ingest` schema hold the framework. Their columns are in the [data dictionary](data-dictionary.md).
 
 - `mapping_version`: the dataset, version number, layout fingerprint, status, record key columns and approval.
-- `mapping_field`: one decision per source column, with its target, conversion, reason and answer. A column that feeds two canonical fields has two rows. A constant, such as a currency for the whole file, has no source column.
+- `suggestion_run`: one attempt to suggest meanings, by rules, an earlier version or an LLM.
+- `mapping_suggestion`: every suggested meaning, with its reason, confidence and check results.
+- `mapping_event`: the history of decisions, submissions, change requests and approvals. Rows are only added.
+- `mapping_field`: one decision per source column, with its target, conversion, answer, and who decided. A column that feeds two canonical fields has two rows. A constant, such as a currency for the whole file, has no source column.
 - `reference_code`: what a source system's code means, for example `WKDY` for the customer's weekday overtime.
 - `ingestion_run`: which mapping version each load used.
 
@@ -126,7 +133,3 @@ Conversions come from a fixed list in the Python code. Users choose from it and 
 A wide file with one column per overtime type, such as `ot_weekday` and `ot_sunday`, needs one more conversion that turns columns into rows. It is planned but not designed here.
 
 The list of canonical fields also lives in the Python code. It changes through code review, together with the tables.
-
-## Room for AI later
-
-`suggestion_source` records where each suggestion came from. An AI model can become one more source, working from column names and masked statistics rather than employee rows. Approval stays with a person. Past answers show how often each source is right.

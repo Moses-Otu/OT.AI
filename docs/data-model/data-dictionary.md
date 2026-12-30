@@ -381,11 +381,72 @@ One decision within a mapping version.
 | `target_field` | text |  |  | Canonical field |
 | `conversion` | text |  |  | Name from the fixed conversion list |
 | `conversion_options` | jsonb |  |  | E.g. a date format |
-| `suggestion_source` | text |  |  | rule, previous_version or, later, ai |
-| `suggestion_reason` | text |  |  | Shown to the user |
-| `confidence` | numeric(3,2) |  |  | 0 to 1; never approves anything |
 | `question` | text |  |  | Question asked when unclear |
 | `answer` | text |  |  | What the user confirmed |
+| `mapping_suggestion_id` | uuid | FK mapping_suggestion |  | Suggestion the user accepted; empty when they chose for themselves |
+| `decided_by` | uuid | FK app_user |  | User who decided |
+| `decided_at` | timestamptz |  |  | When they decided |
+
+### `ingest.suggestion_run`
+
+One attempt to suggest meanings for one dataset version.
+
+| Column | Type | Key | Req. | Meaning |
+| --- | --- | --- | --- | --- |
+| `suggestion_run_id` | uuid | PK | Yes | Primary key |
+| `tenant_id` | uuid |  | Yes | The customer that owns the row |
+| `dataset_version_id` | uuid | FK dataset_version | Yes | Dataset version it belongs to |
+| `source` | text |  | Yes | rules, previous_version or llm |
+| `provider` | text |  |  | E.g. openai; LLM runs only |
+| `model` | text |  |  | Exact model used; LLM runs only |
+| `prompt_version` | text |  |  | Version of the instructions; LLM runs only |
+| `contract_version` | text |  |  | Version of the request and response shapes |
+| `catalogue_version` | text |  | Yes | Version of the canonical field list |
+| `request_payload` | jsonb |  |  | Exactly what was sent, already anonymised |
+| `request_sha256` | char(64) |  |  | Hash used to avoid paying for the same request twice |
+| `status` | text |  | Yes | succeeded, refused, invalid or failed |
+| `input_tokens` | integer |  |  | For cost tracking |
+| `output_tokens` | integer |  |  | For cost tracking |
+| `started_at` | timestamptz |  | Yes | Start |
+| `finished_at` | timestamptz |  |  | End |
+
+### `ingest.mapping_suggestion`
+
+One possible meaning for one source column, from one run. Never changed by a user decision.
+
+| Column | Type | Key | Req. | Meaning |
+| --- | --- | --- | --- | --- |
+| `mapping_suggestion_id` | uuid | PK | Yes | Primary key |
+| `tenant_id` | uuid |  | Yes | The customer that owns the row |
+| `suggestion_run_id` | uuid | FK suggestion_run | Yes | Run that produced it |
+| `source_column_id` | uuid | FK source_column | Yes | Source column |
+| `rank` | integer |  | Yes | 1 is the best candidate |
+| `target_table` | text |  |  | Suggested canonical table; empty when nothing fits |
+| `target_field` | text |  |  | Suggested canonical field; empty when nothing fits |
+| `conversion` | text |  |  | Name from the fixed conversion list |
+| `conversion_options` | jsonb |  |  | E.g. a date format |
+| `reason` | text |  | Yes | Explanation shown to the user |
+| `model_confidence` | text |  |  | The LLM's own rating; kept for comparison only |
+| `confidence` | text |  | Yes | high, medium or low, worked out in Python |
+| `check_status` | text |  | Yes | passed or rejected |
+| `check_failures` | text[] |  |  | Codes of failed checks |
+
+### `ingest.mapping_event`
+
+One step in the history of a mapping version. Rows are only added, never changed.
+
+| Column | Type | Key | Req. | Meaning |
+| --- | --- | --- | --- | --- |
+| `mapping_event_id` | uuid | PK | Yes | Primary key |
+| `tenant_id` | uuid |  | Yes | The customer that owns the row |
+| `mapping_version_id` | uuid | FK mapping_version | Yes | Mapping version it belongs to |
+| `event_type` | text |  | Yes | created, field_decided, submitted, changes_requested, approved or retired |
+| `app_user_id` | uuid | FK app_user |  | Who acted; empty for the worker |
+| `source_name` | text |  |  | Column concerned, for field decisions |
+| `old_value` | jsonb |  |  | Decision before |
+| `new_value` | jsonb |  |  | Decision after |
+| `comment` | text |  |  | Reason given |
+| `occurred_at` | timestamptz |  | Yes | When |
 
 ### `ingest.reference_code`
 
@@ -431,7 +492,7 @@ One staged source row, without do_not_import columns.
 | Column | Type | Key | Req. | Meaning |
 | --- | --- | --- | --- | --- |
 | `tenant_id` | uuid | PK | Yes | The customer that owns the row |
-| `dataset_version_id` | uuid | FK dataset_version, PK | Yes | Dataset version it belongs to |
+| `dataset_version_id` | uuid | PK, FK dataset_version | Yes | Dataset version it belongs to |
 | `source_row_number` | integer | PK | Yes | Row position in the source file |
 | `row_data` | jsonb |  | Yes | Source values as text |
 
@@ -463,6 +524,7 @@ One customer organisation.
 | `tenant_id` | uuid | PK | Yes | Primary key |
 | `name` | text |  | Yes | Display name |
 | `status` | text |  | Yes | Current state |
+| `llm_suggestions_enabled` | boolean |  | Yes | Off until the customer agrees to LLM use |
 | `created_at` | timestamptz |  | Yes | When created |
 
 ### `platform.app_user`

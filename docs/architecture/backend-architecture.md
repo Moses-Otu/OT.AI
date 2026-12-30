@@ -16,11 +16,12 @@ backend/
       datasets/          registration, upload, versions, status
       profiling/         column statistics
       schema_discovery/  types, units, keys, layout fingerprint
-      mapping/           canonical field list, suggestions, approval
+      suggestions/       rules, LLM request, checks, providers
+      mapping/           decisions, versions, approval, history
       validation/        checks and row issues
       identity/          employee and code matching
       transformation/    conversions and the canonical load
-      canonical/         SQLAlchemy models for the core schema, no routes
+      canonical/         core models and the canonical field list, no routes
       analytics/         read-only queries and routes
       ml/                README only for now
     migrations/          Alembic
@@ -34,14 +35,15 @@ backend/
 | `datasets` | `source_system`, `dataset`, `dataset_version` | File storage, jobs |
 | `profiling` | `column_profile` | `datasets` |
 | `schema_discovery` | `source_column` | `profiling` |
-| `mapping` | `mapping_version`, `mapping_field` | `schema_discovery` |
+| `suggestions` | `suggestion_run`, `mapping_suggestion` | `schema_discovery`, `canonical` |
+| `mapping` | `mapping_version`, `mapping_field`, `mapping_event` | `suggestions`, `canonical` |
 | `validation` | `raw_row`, `row_issue` | `mapping` |
 | `identity` | `reference_code`; also writes `core.employee_identifier` | `canonical` |
 | `transformation` | `ingestion_run`; also writes the other `core` tables | `validation`, `identity`, `canonical` |
 | `analytics` | The `analytics` views | `canonical` |
 | `ml` | None | `analytics` |
 
-A module calls another module's service and does not query its tables. The `canonical` models are the exception, because identity, transformation and analytics all need them.
+A module calls another module's service and does not query its tables. The `canonical` models are the exception, because identity, transformation and analytics all need them. The canonical field list lives there too, so that suggestions, mapping and transformation share one definition.
 
 Dependencies run one way, down the table. `profiling` never calls `transformation`.
 
@@ -194,7 +196,7 @@ Four things to notice:
 - **There is no tenant filter in the query.** `tenant_session` sets `app.tenant_id`, and row-level security does the filtering. Another customer's mapping gives a 404.
 - **`tenant_session` owns the transaction.** It commits when the request succeeds and rolls back on any error, so the approval and the job are saved together or not at all.
 
-Retiring the earlier approved version for the same layout is left out of the sample.
+The sample leaves out two steps: retiring the earlier approved version for the same layout, and adding the `mapping_event` row.
 
 Routes are ordinary `def` functions with a synchronous SQLAlchemy session. FastAPI runs them in a thread pool, which is simpler to write and debug than async database code. Slow work is in the worker anyway.
 
@@ -209,6 +211,9 @@ Routes are ordinary `def` functions with a synchronous SQLAlchemy session. FastA
 | `GET /dataset-versions/{id}/issues` | Held rows and warnings |
 | `GET /mapping-versions/{id}` | Suggestions and questions |
 | `PATCH /mapping-versions/{id}/fields/{field_id}` | Decide one column |
+| `POST /mapping-versions/{id}/request-changes` | Send back to draft with a comment |
+| `GET /mapping-versions/{id}/history` | Who decided and approved what |
+| `GET /suggestion-runs/{id}` | What was sent to the LLM and what came back |
 | `POST /mapping-versions/{id}/preview` | 20 rows before and after |
 | `POST /mapping-versions/{id}/approve` | Lock the mapping and start the load |
 | `GET /identity/unmatched` | Unknown staff numbers and codes |
@@ -234,6 +239,10 @@ FOR UPDATE SKIP LOCKED;
 
 Polars does the file work. Every column is read as text and converted only by the approved mapping, so `00412` keeps its zeros. Pandas appears only where scikit-learn or Statsmodels needs it.
 
+## LLM suggestions
+
+The worker calls the LLM while it prepares a mapping draft, so a slow provider never blocks a web request. Only `suggestions/providers/openai_provider.py` imports the OpenAI library. [data-intelligence-layer.md](data-intelligence-layer.md) covers the contracts, checks and fallbacks.
+
 ## ML
 
 The `ml` module stays empty until there is a model to build. When it starts, it will read `analytics` views and take a cut-off date, so that training never uses information from after the date being predicted.
@@ -245,4 +254,6 @@ The first tests to write are the ones where a mistake would do the most harm:
 1. One tenant cannot read or reference another tenant's rows.
 2. Loading the same version twice changes nothing.
 3. Rows read equal rows loaded plus rows held.
-4. The synthetic files give the [expected results](../examples/synthetic-data/README.md#expected-results).
+4. A request to the LLM contains no value from the source file, except words on the fixed list.
+5. A consequential field cannot be approved without an explicit answer.
+6. The synthetic files give the [expected results](../examples/synthetic-data/README.md#expected-results).

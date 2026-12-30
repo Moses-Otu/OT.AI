@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Ten decisions shape the design. All were accepted on 30 December 2026. Decisions 2, 4 and 5 are the costliest to reverse, because every table and load depends on them.
+Thirteen decisions shape the design. Decisions 1 to 10 were accepted on 30 December 2026. Decisions 11 to 13 cover LLM-assisted mapping and are proposed, awaiting review. Decisions 2, 4 and 5 are the costliest to reverse, because every table and load depends on them.
 
 When a decision changes, add a new entry and mark the old one as superseded. Do not rewrite it.
 
@@ -16,6 +16,9 @@ When a decision changes, add a new entry and mark the old one as superseded. Do 
 | [8](#adr-8-current-values-in-canonical-tables) | Current values in canonical tables |
 | [9](#adr-9-a-postgresql-job-table-and-a-worker) | A PostgreSQL job table and a worker |
 | [10](#adr-10-polars-for-transformation) | Polars for transformation |
+| [11](#adr-11-llm-suggestions-between-deterministic-steps) | LLM suggestions between deterministic steps (proposed) |
+| [12](#adr-12-a-small-interface-for-llm-providers) | A small interface for LLM providers (proposed) |
+| [13](#adr-13-only-anonymised-column-descriptions-leave-the-platform) | Only anonymised column descriptions leave the platform (proposed) |
 
 ## ADR 1: One application, organised into modules
 
@@ -97,6 +100,30 @@ When a decision changes, add a new entry and mark the old one as superseded. Do 
 - **Trade-offs:** fewer people know Polars, and there will be two libraries once ML starts.
 - **Future support:** data converts to pandas once, where scikit-learn or Statsmodels needs it.
 
+## ADR 11: LLM suggestions between deterministic steps
+
+- **Problem it solves:** name rules miss unusual, abbreviated or foreign-language column names, and mapping by hand is slow.
+- **Why this approach:** the LLM does only what needs judgement about language. Python measures the data first and checks the answers after, and a person approves.
+- **Alternatives:** rules only, letting the LLM map automatically, or having it write transformation code.
+- **Trade-offs:** another supplier, a cost for each new layout, and a prompt to test and maintain. Suggestions can differ between identical requests.
+- **Future support:** stored suggestions and decisions show how often each source is right, so improvement can be measured.
+
+## ADR 12: A small interface for LLM providers
+
+- **Problem it solves:** prices, terms, quality and data location rules change, and some customers may forbid a provider.
+- **Why this approach:** one method and shared Pydantic contracts keep OpenAI code in one file.
+- **Alternatives:** call OpenAI directly from the mapping code, or adopt a multi-provider library or LLM framework.
+- **Trade-offs:** features unique to one provider stay unused unless the interface grows. A new provider still needs its prompt tested.
+- **Future support:** a regional or self-hosted model can be added for one customer without changing the pipeline.
+
+## ADR 13: Only anonymised column descriptions leave the platform
+
+- **Problem it solves:** useful suggestions need context, but employee and payroll records must not be sent to a third party.
+- **Why this approach:** the request is built from an explicit list of allowed fields. File values are replaced by invented values or rounded ranges, except for a fixed list of harmless words.
+- **Alternatives:** send masked real rows, send column names only, or host a model ourselves.
+- **Trade-offs:** the LLM sees less, so some columns that real values would explain become questions for the user. Column names can still reveal a little.
+- **Future support:** the stored requests give customers and auditors proof of what was shared.
+
 ## Open questions
 
 The design uses these defaults until the product owner decides. The first three could change the tables.
@@ -109,6 +136,8 @@ The design uses these defaults until the product owner decides. The first three 
 | Which overtime cost is official when payroll and operations disagree? | Payroll, with the difference shown |
 | Who may see individual names and pay? | HR and payroll roles only |
 | What is the smallest group a report may show without that role? | Not set; needed before the first dashboard |
+| Is LLM use off until each customer agrees? | Yes, off by default |
+| Must OpenAI's zero data retention be in place before real customer files are used? | Not set; needed before the first customer uses it |
 | May the author of a mapping approve it? | Yes, if they hold the approver role |
 | Which countries come first, and must data stay in them? | Not set; needed before the first customer |
 | How long are original files kept? | 24 months, set per customer |

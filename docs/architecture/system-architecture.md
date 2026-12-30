@@ -18,6 +18,7 @@ flowchart TB
   W --> DB
   API -->|store original| FS[(File storage)]
   W -->|read original| FS
+  W -.->|anonymised column descriptions, if switched on| LLM[[LLM provider]]
 ```
 
 | Part | Responsible for | Not responsible for |
@@ -27,6 +28,7 @@ flowchart TB
 | Worker process | Profiling, validation, transformation, loading | Serving users |
 | PostgreSQL | System of record for everything except original files | Storing file contents |
 | File storage | Unchanged original files | Anything searchable |
+| LLM provider (OpenAI first) | Suggesting what columns mean | Approving, transforming or storing anything |
 
 The API and the worker are the same codebase and share the same modules. They are two processes, not two services: they are released together and use one database.
 
@@ -71,6 +73,7 @@ Views need the same care. A view normally reads tables with its owner's rights, 
 | Mask by default | Previews mask names and amounts unless the user has the `hr_payroll` role |
 | Profile safely | Columns suspected to be sensitive store no example or extreme values |
 | Keep logs clean | Logs and job errors hold IDs and row numbers, never row values |
+| Limit the LLM | It receives column descriptions and anonymised samples, never rows, and only if the customer has agreed |
 | Protect files | Original files are encrypted, their access is audited, and they are deleted on a schedule |
 | Audit | Approvals, exports and views of individual pay are recorded in `platform.audit_log` |
 
@@ -80,11 +83,12 @@ Original files can contain columns nobody wanted. They are the most sensitive st
 
 ## Not included yet
 
-ML models, an AI agent, a vector database, a graph database, microservices and orchestration frameworks are left out on purpose. ML and AI will read the `analytics` views, under the same tenant and privacy controls.
+ML models, an AI agent, a vector database, a graph database, microservices and orchestration frameworks are left out on purpose. The LLM mapping step is a single checked request with no tools, not an agent. ML and later AI features will read the `analytics` views, under the same tenant and privacy controls.
 
 ## Related documents
 
 - [Backend architecture](backend-architecture.md)
 - [Data flow](data-flow.md)
+- [Data Intelligence Layer](data-intelligence-layer.md)
 - [Canonical model](../data-model/canonical-model.md)
 - [Architecture decisions](../decisions/architecture-decisions.md)
