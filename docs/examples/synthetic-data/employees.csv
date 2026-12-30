@@ -1,0 +1,27 @@
+staff_no,full_name,job_title,grade,dept_code,site_code,contract_type,date_joined,date_left,effective_from
+00401,Adaeze Okonkwo,Machine Operator,G3,PRD,LAG1,Permanent,2018-01-01,,2018-01-01
+00402,Tunde Bakare,Machine Operator,G3,PRD,LAG1,Permanent,2019-02-06,,2019-02-06
+00403,Ngozi Eze,Machine Operator,G3,PRD,LAG1,Permanent,2020-03-11,,2020-03-11
+00404,Ibrahim Musa,Machine Operator,G3,PRD,LAG1,Permanent,2021-04-16,,2021-04-16
+00405,Funke Adeyemi,Machine Operator,G3,PRD,LAG1,Permanent,2022-05-21,,2022-05-21
+00406,Chinedu Obi,Machine Operator,G4,PRD,LAG1,Permanent,2023-06-26,,2023-06-26
+00406,Chinedu Obi,Packaging Operator,G4,PKG,LAG1,Permanent,2023-06-26,,2026-03-01
+00407,Halima Sani,Packaging Operator,G4,PKG,LAG1,Permanent,2024-07-04,,2024-07-04
+00408,Segun Alabi,Packaging Operator,G3,PKG,LAG1,Permanent,2018-08-09,,2018-08-09
+00409,Blessing Udoh,Packaging Operator,G3,PKG,LAG1,Casual,2019-09-14,,2019-09-14
+00410,Yusuf Garba,Maintenance Technician,G5,ENG,LAG1,Permanent,2020-10-19,,2020-10-19
+00411,Kemi Oladipo,Maintenance Technician,G5,ENG,LAG1,Permanent,2021-11-24,,2021-11-24
+00412,Musa Idris,Machine Operator,G4,PRD,IBD1,Permanent,2019-06-03,2025-11-30,2019-06-03
+00412,Emeka Nwosu,Machine Operator,G3,PRD,IBD1,Permanent,2026-02-02,,2026-02-02
+00413,Zainab Bello,Machine Operator,G3,PRD,IBD1,Permanent,2023-01-07,,2023-01-07
+00414,Femi Ogunleye,Machine Operator,G3,PRD,IBD1,Permanent,2024-02-12,,2024-02-12
+00415,Grace Effiong,Machine Operator,G4,PRD,IBD1,Permanent,2018-03-17,,2018-03-17
+00416,Sani Abubakar,Packaging Operator,G3,PKG,IBD1,Permanent,2019-04-22,,2019-04-22
+00417,Ruth Danjuma,Packaging Operator,G4,PKG,IBD1,Permanent,2020-05-27,,2020-05-27
+00418,Kunle Ajayi,Packaging Operator,G4,PKG,IBD1,Casual,2021-06-05,,2021-06-05
+00419,Ifeoma Chukwu,Maintenance Technician,G5,ENG,IBD1,Permanent,2022-07-10,,2022-07-10
+00420,Peter Akpan,Maintenance Technician,G5,ENG,IBD1,Permanent,2023-08-15,,2023-08-15
+00421,Amina Lawal,Warehouse Assistant,G3,WHS,LAGD,Permanent,2024-09-20,,2024-09-20
+00422,David Oche,Warehouse Assistant,G3,WHS,LAGD,Permanent,2018-10-25,,2018-10-25
+00423,Joy Etim,Warehouse Assistant,G3,WHS,LAGD,Permanent,2019-11-03,,2019-11-03
+00424,Musa Tanko,Warehouse Assistant,G4,WHS,LAGD,Casual,2020-12-08,,2020-12-08

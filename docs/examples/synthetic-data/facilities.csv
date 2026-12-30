@@ -1,0 +1,4 @@
+site_code,site_name,site_type,town,country,time_zone
+LAG1,Ikeja Beverage Plant,Plant,Ikeja,NG,Africa/Lagos
+IBD1,Ibadan Snacks Plant,Plant,Ibadan,NG,Africa/Lagos
+LAGD,Apapa Distribution Centre,Warehouse,Apapa,NG,Africa/Lagos

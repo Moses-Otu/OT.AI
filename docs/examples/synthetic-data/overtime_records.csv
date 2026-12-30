@@ -1,0 +1,68 @@
+staff_no,ot_date,ot_type,ot_hrs,ot_amount,site_code,dept_code,status,reason
+00416,2026-05-04,WKDY,3,6750.00,IBD1,PKG,Approved,Late delivery of materials
+00403,2026-05-05,WKDY,1,2250.00,LAG1,PRD,Approved,Absence cover
+00407,2026-05-05,WKDY,2,5700.00,LAG1,PKG,Approved,Late delivery of materials
+00422,2026-05-05,WKDY,1,2250.00,LAGD,WHS,Approved,Machine breakdown
+00422,2026-05-06,WKDY,2,4500.00,LAGD,WHS,Approved,Absence cover
+00403,2026-05-07,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00403,2026-05-07,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00405,2026-05-07,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00408,2026-05-07,WKDY,1,2250.00,LAG1,PKG,Approved,High production volume
+00412,2026-05-07,WKDY,2,4500.00,IBD1,PRD,Approved,High production volume
+00413,2026-05-07,WKDY,1,2250.00,IBD1,PRD,Approved,High production volume
+00415,2026-05-07,WKDY,1.5,4275.00,IBD1,PRD,Approved,High production volume
+00417,2026-05-07,WKDY,1,2850.00,IBD1,PRD,Approved,High production volume
+00419,2026-05-07,WKDY,2,7200.00,IBD1,ENG,Approved,High production volume
+00421,2026-05-07,WKDY,1.5,3375.00,LAGD,WHS,Pending,High production volume
+00424,2026-05-07,WKDY,1,2850.00,LAGD,WHS,Approved,High production volume
+00404,2026-05-08,WKDY,1.5,3375.00,LAG1,PRD,Approved,High production volume
+00408,2026-05-08,WKDY,3,6750.00,LAG1,PKG,Approved,High production volume
+00409,2026-05-08,WKDY,1.5,3375.00,LAG1,PKG,Approved,High production volume
+00411,2026-05-08,WKDY,2,7200.00,LAG1,ENG,Approved,High production volume
+00413,2026-05-08,WKDY,1.5,3375.00,IBD1,PRD,Approved,High production volume
+00415,2026-05-08,WKDY,1,2850.00,IBD1,PRD,Approved,High production volume
+00416,2026-05-08,WKDY,2,4500.00,IBD1,PKG,Approved,High production volume
+00419,2026-05-08,WKDY,2,7200.00,IBD1,ENG,Approved,High production volume
+00424,2026-05-08,WKDY,2,5700.00,LAGD,WHS,Approved,High production volume
+00411,2026-05-09,REST,4,19200.00,LAG1,ENG,Approved,Machine breakdown
+00413,2026-05-09,REST,8,24000.00,IBD1,PRD,Approved,Late delivery of materials
+00416,2026-05-09,REST,8,24000.00,IBD1,PKG,Approved,Absence cover
+00417,2026-05-09,REST,4,15200.00,IBD1,PKG,Approved,Machine breakdown
+00423,2026-05-09,REST,4,12000.00,LAGD,WHS,Approved,Stock count
+00406,2026-05-11,WKDY,1,2850.00,LAG1,PKG,Approved,Late delivery of materials
+00418,2026-05-11,WKDY,1,2850.00,IBD1,PKG,Approved,Machine breakdown
+00417,2026-05-12,WKDY,2,5700.00,IBD1,PKG,Approved,Machine breakdown
+00418,2026-05-12,WKDY,2,5700.00,IBD1,PKG,Approved,Machine breakdown
+00423,2026-05-12,WKDY,3,6750.00,LAGD,WHS,Approved,Absence cover
+00424,2026-05-12,WKDY,2,5700.00,LAGD,WHS,Approved,Stock count
+00408,2026-05-13,WKDY,2,4500.00,LAG1,PKG,Approved,Absence cover
+00415,2026-05-13,WKDY,1,2850.00,IBD1,PRD,Approved,Machine breakdown
+00418,2026-05-13,WKDY,1,2850.00,IBD1,PKG,Approved,Absence cover
+00401,2026-05-14,WKDY,1.5,3375.00,LAG1,PRD,Approved,High production volume
+00402,2026-05-14,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00404,2026-05-14,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00406,2026-05-14,WKDY,2,5700.00,LAG1,PKG,Approved,High production volume
+00407,2026-05-14,WKDY,2,5700.00,LAG1,PKG,Approved,High production volume
+00408,2026-05-14,WKDY,1.5,3375.00,LAG1,PKG,Approved,High production volume
+00409,2026-05-14,WKDY,2,4500.00,LAG1,PKG,Approved,High production volume
+00411,2026-05-14,WKDY,2,7200.00,LAG1,ENG,Approved,High production volume
+00413,2026-05-14,WKDY,1,2250.00,IBD1,PRD,Approved,High production volume
+00415,2026-05-14,WKDY,3,8550.00,IBD1,PRD,Approved,High production volume
+00417,2026-05-14,WKDY,1.5,4275.00,IBD1,PKG,Approved,High production volume
+00419,2026-05-14,WKDY,1,3600.00,IBD1,ENG,Approved,High production volume
+00421,2026-05-14,WKDY,2,4500.00,LAGD,WHS,Approved,High production volume
+00424,2026-05-14,WKDY,3,8550.00,LAGD,WHS,Approved,High production volume
+00401,2026-05-15,WKDY,2,4500.00,LAG1,PRD,Approved,High production volume
+00403,2026-05-15,WKDY,3,6750.00,LAG1,PRD,Approved,High production volume
+00404,2026-05-15,WKDY,1.5,3375.00,LAG1,PRD,Approved,High production volume
+00407,2026-05-15,WKDY,2,5700.00,LAG1,PKG,Approved,High production volume
+00410,2026-05-15,WKDY,1,3600.00,LAG1,ENG,Approved,High production volume
+00414,2026-05-15,WKDY,1,2250.00,IBD1,PRD,Approved,High production volume
+00415,2026-05-15,WKDY,2,5700.00,IBD1,PRD,Approved,High production volume
+00417,2026-05-15,WKDY,1.5,4275.00,IBD1,PKG,Approved,High production volume
+00420,2026-05-15,WKDY,2,7200.00,IBD1,ENG,Approved,High production volume
+00401,2026-05-16,REST,6,18000.00,LAG1,PRD,Approved,Machine breakdown
+00407,2026-05-16,REST,6,22800.00,LAG1,PKG,Approved,Absence cover
+00412,2026-05-16,REST,8,24000.00,IBD1,PRD,Approved,Late delivery of materials
+00419,2026-05-17,REST,6,28800.00,IBD1,ENG,Approved,Absence cover
+00999,2026-05-13,WKDY,2,4500.00,LAG1,PKG,Approved,High production volume

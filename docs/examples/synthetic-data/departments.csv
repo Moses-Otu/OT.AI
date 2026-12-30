@@ -1,0 +1,9 @@
+dept_code,dept_name,parent_dept_code,site_code
+OPS,Operations,,
+PRD,Production,OPS,LAG1
+PRD,Production,OPS,IBD1
+PKG,Packaging,OPS,LAG1
+PKG,Packaging,OPS,IBD1
+ENG,Engineering,OPS,LAG1
+ENG,Engineering,OPS,IBD1
+WHS,Warehouse,OPS,LAGD
