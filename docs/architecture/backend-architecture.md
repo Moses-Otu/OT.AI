@@ -2,7 +2,7 @@
 
 The backend is one FastAPI codebase, organised by business module. It runs as an API process and a worker process.
 
-This is the proposed structure. The code samples show the pattern to follow and are not application code.
+The table models, `transformation`, `identity` and file registration in `datasets` exist. The rest is the planned structure, and the code samples below show the pattern to follow. The [backend README](../../backend/README.md) says how to run what exists.
 
 ## Structure
 
@@ -24,7 +24,7 @@ backend/
       canonical/         core models and the canonical field list, no routes
       analytics/         read-only queries and routes
       ml/                README only for now
-    migrations/          Alembic
+  migrations/            Alembic
   tests/
 ```
 

@@ -43,7 +43,7 @@ The last file has no matching attendance or payroll. It exists to test a changed
 
 ## Expected results
 
-A correct load of the overtime and payroll files gives these totals.
+A correct load of the overtime and payroll files gives these totals. The [backend tests](../../../backend/tests/test_sample_load.py) check them.
 
 | Measure | Rows | Hours | Amount (NGN) |
 | --- | --- | --- | --- |

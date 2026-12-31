@@ -1,6 +1,6 @@
 # Data dictionary
 
-Every table and column in the proposed database, with type, key and meaning. This is a design reference; no migration exists yet.
+Every table and column in the database, with type, key and meaning. The tables are created by the migrations in [`backend/migrations`](../../backend/migrations/versions), and a test checks that this page lists the same columns.
 
 - **PK** is the primary key, **FK** a foreign key, and **Req.** means a value is required.
 - Every foreign key to a tenant-owned table includes `tenant_id`, for example `(tenant_id, employee_id)`. A row can therefore only point to rows of the same customer.
@@ -312,7 +312,7 @@ One delivery of a dataset.
 | `original_filename` | text |  | Yes | As uploaded |
 | `file_sha256` | char(64) |  | Yes | Hash used to detect a repeated file |
 | `file_format` | jsonb |  |  | Delimiter, encoding, sheet |
-| `layout_fingerprint` | char(64) |  |  | Hash of normalised column names and types |
+| `layout_fingerprint` | char(64) |  |  | Hash of the normalised column names. Types will be added with profiling |
 | `row_count` | integer |  |  | Rows found |
 | `period_covered` | daterange |  |  | Dates covered; confirmed by the user for replace_period |
 | `status` | text |  | Yes | Current state |

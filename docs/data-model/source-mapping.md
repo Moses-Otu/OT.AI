@@ -56,7 +56,7 @@ A user with the `mapping_approver` role signs off. The platform stores who and w
 
 ### 5. Reuse
 
-Each file's column names and types are reduced to a **layout fingerprint**.
+Each file's column names and types are reduced to a **layout fingerprint**. Until profiling is built, it covers the names only.
 
 ```mermaid
 flowchart TD
@@ -123,12 +123,14 @@ Conversions come from a fixed list in the Python code. Users choose from it and 
 | Conversion | Does |
 | --- | --- |
 | `trim` | Removes surrounding spaces |
-| `parse_date`, `parse_datetime` | Reads a stated format; date-times also need a time zone |
+| `parse_date`, `parse_time`, `parse_datetime` | Reads a stated format. Clock times use the site's time zone |
 | `parse_decimal` | Reads a stated decimal and thousands separator |
+| `parse_integer` | Reads a whole number |
 | `minutes_to_hours` | Divides by 60 |
 | `constant` | Uses one value for the whole file |
-| `lookup_employee` | Finds the employee through `employee_identifier` on the row's date |
+| `lookup_employee` | Finds the employee through `employee_identifier` on the row's date. Payroll checks both ends of the pay period |
 | `lookup_code` | Finds the canonical row through `reference_code` |
+| `identifier_for_system` | Records the value as the employee's number in a named system, for crosswalk files |
 
 A wide file with one column per overtime type, such as `ot_weekday` and `ot_sunday`, needs one more conversion that turns columns into rows. It is planned but not designed here.
 

@@ -2,7 +2,7 @@
 
 Overtime Intelligence is one Next.js frontend, one FastAPI application and one PostgreSQL database. Customers upload workforce and operational files, a person confirms what the columns mean, and the platform loads them into a shared canonical model for reporting.
 
-**Status:** design approved on 30 December 2026. No application code exists yet.
+**Status:** design approved on 30 December 2026. The database tables and file loader are in [`backend/`](../../backend/README.md). The API, worker and screens are not built yet.
 
 ## Overview
 
@@ -59,6 +59,12 @@ CREATE POLICY tenant_isolation ON core.employee
 The application sets `app.tenant_id` at the start of each transaction. If it is missing, no rows are visible.
 
 Both guards are needed. [PostgreSQL's documentation](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) states that foreign key checks always bypass row-level security, and that table owners normally bypass it too. The application therefore connects as a role that does not own the tables.
+
+| Database role | Used for |
+| --- | --- |
+| `oti_owner` | Owns the tables and runs migrations |
+| `oti_app` | The application. It can add to the audit log and mapping history, and cannot change them |
+| `oti_reporting` | Reports. It reads canonical tables and views, and cannot read names, source data or user accounts |
 
 Views need the same care. A view normally reads tables with its owner's rights, which would skip the policies. Every `analytics` view is therefore created with `security_invoker = true`, so it runs with the rights of the user who queries it.
 

@@ -126,13 +126,16 @@ When a decision changes, add a new entry and mark the old one as superseded. Do 
 
 ## Open questions
 
-The design uses these defaults until the product owner decides. The first three could change the tables.
+The product owner confirmed three defaults on 31 December 2026, before the first tables were built:
+
+- A night shift belongs to the date it starts.
+- Customers see current, corrected figures only, not figures as they were known on a past date.
+- Past reports use today's department structure.
+
+The design uses the defaults below until they are decided.
 
 | Question | Default in use |
 | --- | --- |
-| Which date owns a night shift: the start date or the date with most hours? | Start date |
-| Must customers see figures as they were known on a past date? | No, current figures only |
-| Must past reports keep the department hierarchy from before a reorganisation? | No, today's hierarchy |
 | Which overtime cost is official when payroll and operations disagree? | Payroll, with the difference shown |
 | Who may see individual names and pay? | HR and payroll roles only |
 | What is the smallest group a report may show without that role? | Not set; needed before the first dashboard |

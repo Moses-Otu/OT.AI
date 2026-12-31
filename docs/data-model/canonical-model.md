@@ -69,6 +69,7 @@ flowchart LR
 2. A match between systems needs a crosswalk file from the customer or a user's confirmation.
 3. Similar names can prompt a question to a user. They never merge two people.
 4. An unknown number holds the row back as `unknown_employee`. The user can link it, or create the employee.
+5. An employee file that gives a number still in use a different joining date is held as `identifier_already_in_use`. It could be a corrected date or a new person, and a user has to say which.
 
 If two employee records later prove to be one person, a user confirms the merge. The identifiers move to the surviving employee and the affected dataset versions are loaded again.
 
@@ -81,6 +82,7 @@ An employee's home department and site come from `employee_assignment`, on the d
 ## Time
 
 - **Work date** is the local date on which a shift starts. A 22:00 to 06:00 shift belongs to one date.
+- **Matching clocked time to shifts:** a clocked period belongs to the planned shift it overlaps most, if they share at least half of the shorter one. It then takes that shift's work date, so arriving at 00:30 for a 22:00 shift counts towards the day the shift started. Loading a new roster matches attendance again. Without a match, the work date is the clock-in date.
 - **Clock times** use `timestamptz`. Local source times are converted using the facility's time zone.
 - **Valid periods** use `daterange`, with the start included and the end excluded. The database refuses overlapping periods for one staff number, and for one employee's primary assignment.
 - **Pay period** says when overtime was paid. `earned_during` says when it was earned, if the source supplies it.
@@ -123,7 +125,7 @@ Reports will read views in the `analytics` schema, each with a stated grain.
 | `overtime_daily` | Facility, department, category, date | Where and when is overtime happening? |
 | `overtime_vs_payroll` | Employee, pay period | Does paid overtime match worked overtime? |
 | `attendance_vs_schedule` | Employee, work date | Was extra time worked but not recorded? |
-| `overtime_vs_output` | Facility, date | Does overtime rise with production? |
+| `overtime_vs_output` | Facility, date, quantity unit | Does overtime rise with production? |
 
 Each event type is added up to the shared grain before it is joined. This matters: in the [synthetic files](../examples/synthetic-data/README.md), joining overtime rows directly to payroll rows turns 152 overtime hours into 410, because each overtime row repeats once per payroll line.
 
